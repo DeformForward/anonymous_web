@@ -62,6 +62,12 @@ td, thead th:nth-child(n+3) { text-align: right; }
 tbody { border-top: 1px solid var(--line); }
 tbody th[scope=rowgroup] { vertical-align: top; white-space: normal; width: 22%; color: var(--muted); min-width: 9rem; }
 tbody tr.ours { background: var(--highlight); }
+.paper-table { margin: 1rem 0 1.25rem; }
+.paper-table th, .paper-table td { padding-inline: .6rem; }
+#benchmark-summary th[scope=colgroup] { text-align: center; }
+#benchmark-summary colgroup:last-of-type { border-left: 1px solid var(--line); }
+#benchmark-summary thead tr:nth-child(2) th { text-align: right; }
+#transfer-baseline-note { margin: -0.55rem 0 1.25rem; }
 .download { margin: 0 0 1.9rem; font-size: .86rem; }
 footer { border-top: 1px solid var(--line); margin-top: 3.5rem; padding: 1.1rem 0 2.5rem; }
 @media (max-width: 720px) {
