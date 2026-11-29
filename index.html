@@ -27,31 +27,28 @@
     <section id="overview" class="hero wrap" aria-label="Overview">
       <p class="eyebrow">Anonymous supplementary material</p>
       <h1>DeformForward</h1>
-      <p class="subtitle">Generalizable Feed-Forward Physics–Appearance Modeling for Deformable Object Manipulation</p>
+      <p class="subtitle">Generalizable Feed-Forward Physics–Appearance World Model for Deformable Object Manipulation</p>
       <figure class="teaser">
-        <img src="assets/teaser.webp" alt="DeformForward future appearance predictions for a folded rope, a lifted cloth, and a stretched plush bear." width="1680" height="310">
-        <figcaption>Predicted appearance at three time points for rope, cloth and plush manipulation.</figcaption>
+        <img src="assets/teaser.webp?v=39bf151ad94a" alt="Observed video and actions drive the prediction of 3D dynamics and appearance. Examples and charts summarize generalization and benchmark performance." width="2400" height="726">
+        <figcaption>DeformForward adapts from observed video and uses future actions to predict dynamics and appearance. The examples show transfer to an unseen manipulation and a novel object.</figcaption>
       </figure>
     </section>
 
     <section id="abstract" class="section wrap">
       <div class="section-title"><h2>Abstract</h2></div>
       <div class="prose">
-        <p>Predicting deformable manipulation requires modeling how an object moves under an action and how that motion changes its appearance. DeformForward couples a Material Point Method simulator with 3D Gaussians. Learned stress, grid velocity, and grasp terms update the physical state. Particle bindings and a learned Gaussian motion residual carry this motion to the rendered surface.</p>
-        <p>The system initializes appearance from calibrated observations and updates existing Gaussians as new RGB-D frames arrive. After the observation cutoff, it predicts motion and appearance from the retained state and the supplied action trajectory. We evaluate future prediction on 12 public PhysCoRe scenes and transfer frozen models to six separately collected recordings.</p>
+        <p>Interactive world models predict how deformable objects respond to actions from visual observations, supporting robotic planning. Across novel objects and diverse manipulations, such models need to refine physical and visual parameters from interaction while jointly predicting action-conditioned deformation and renderable appearance. However, existing methods either rely on per-scene optimization or confine feed-forward inference to internal dynamics, limiting visual feedback and zero-shot generalization. To bridge this gap, we present DeformForward, a generalizable feed-forward physics–appearance world model that couples differentiable dynamics with neural rendering. It augments a differentiable Material Point Method (MPM) with explicit manipulation interactions and neural dynamics corrections, while equipping 3D Gaussian Splatting (3DGS) with physics-conditioned local motion compensation. Through end-to-end differentiability, physical motion drives particle-bound 3DGS deformation, while rendered optical-flow supervision optimizes the dynamics parameters. To adapt to novel objects, feed-forward online refinement jointly updates material priors and 3DGS states from observed interactions. On 12 public sequences, DeformForward achieves state-of-the-art dynamics and appearance prediction. It further generalizes zero-shot to unseen manipulations and novel objects, supporting downstream planning.</p>
       </div>
     </section>
 
     <section id="method" class="section wrap">
       <div class="section-title"><h2>Method</h2></div>
-      <div>
-        <figure class="method">
-          <a href="assets/method.png" aria-label="Open full resolution method figure">
-            <img loading="lazy" src="assets/method.png" alt="Diagram of motion-based material estimation, MPM with stress and grasp corrections, Gaussian motion, and RGB-D updates during observation." width="2850" height="2370">
-          </a>
-          <figcaption>RGB-D observations update Gaussian position, scale, color, and opacity every ten observed frames. The learned appearance update and the material estimate are held at their last observed values during future rollout. The MPM state and Gaussian motion continue to evolve.</figcaption>
-        </figure>
-      </div>
+      <figure class="method">
+        <a href="assets/method.png?v=1592d5241290" aria-label="Open full resolution method figure">
+          <img loading="lazy" src="assets/method.png?v=1592d5241290" alt="Frozen priors initialize and refine material and Gaussian states. Differentiable MPM with grasp coupling, stress and velocity corrections drives particle-bound Gaussian motion. Red arrows show training gradients." width="2354" height="858">
+        </a>
+        <figcaption>Frozen pretrained priors initialize and refine the physical and Gaussian states over the observed prefix. Differentiable MPM with grasp coupling and learned stress and velocity residuals drives particle-bound 3DGS with local motion compensation. Red arrows show gradient paths from the 3D, optical-flow, and rendering losses.</figcaption>
+      </figure>
     </section>
 
     <section id="results" class="section results wrap">
